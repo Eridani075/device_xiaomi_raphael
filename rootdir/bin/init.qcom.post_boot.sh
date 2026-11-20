@@ -76,11 +76,9 @@ echo 1 > /sys/devices/system/cpu/cpufreq/policy4/schedutil/pl
 echo 1612800 > /sys/devices/system/cpu/cpufreq/policy7/schedutil/hispeed_freq
 echo 1 > /sys/devices/system/cpu/cpufreq/policy7/schedutil/pl
 
-# configure input boost settings
-echo "0:1324800" > /sys/module/cpu_boost/parameters/input_boost_freq
-echo 120 > /sys/module/cpu_boost/parameters/input_boost_ms
-echo "0:1785600 1:0 2:0 3:0 4:2419200 5:0 6:0 7:2956800" > /sys/module/cpu_boost/parameters/powerkey_input_boost_freq
-echo 400 > /sys/module/cpu_boost/parameters/powerkey_input_boost_ms
+# Configure WALT input boost; PowerHAL handles the screen-on boost.
+echo "0:1324800" > /sys/devices/system/cpu/cpu_boost/input_boost_freq
+echo 120 > /sys/devices/system/cpu/cpu_boost/input_boost_ms
 
 # Disable wsf, because we are using efk.
 # wsf Range : 1..1000 So set to bare minimum value 1.
