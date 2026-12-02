@@ -17,3 +17,7 @@ set_prop(vendor_init, vendor_fingerprint_prop)
 
 # Allow vendor_init to set IPA device node permissions
 allow vendor_init vendor_ipa_dev:file create_file_perms;
+
+# Silence getattr denials on legacy fingerprint_data_file (core_data_file_type)
+# xattrs left on /mnt/vendor/persist/{fpc,goodix}; Treble neverallow forbids allow.
+dontaudit vendor_init fingerprint_data_file:dir getattr;
