@@ -1,0 +1,2 @@
+# Allow servicemanager to call back into usbd during AServiceManager_waitForService
+binder_call(servicemanager, usbd)
