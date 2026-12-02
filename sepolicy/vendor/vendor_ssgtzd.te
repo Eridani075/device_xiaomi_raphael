@@ -1,0 +1,3 @@
+# Prebuilt ssgtzd attempts setattr on /data/vendor on startup even when
+# /data/vendor/qwes exists; keep the denial without audit noise.
+dontaudit vendor_ssgtzd vendor_data_file:dir setattr;

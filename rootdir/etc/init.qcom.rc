@@ -352,6 +352,9 @@ on post-fs-data
 
     mkdir /data/vendor/secure_element 0777 system system
 
+    # Create directory for ssgtzd (QWES)
+    mkdir /data/vendor/qwes 0770 system system
+
     # Mark the copy complete flag to not completed
     write /data/vendor/radio/copy_complete 0
     chown radio radio /data/vendor/radio/copy_complete
