@@ -1,0 +1,2 @@
+# Allow SystemUI (platform_app) to read and persist dynamic boot animation colors
+set_prop(platform_app, bootanim_color_prop)
