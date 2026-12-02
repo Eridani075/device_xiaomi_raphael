@@ -3,6 +3,10 @@ typeattribute devicesettings_app mlstrustedsubject;
 
 app_domain(devicesettings_app)
 
+# devicesettings_app cannot join coredomain because it accesses sysfs_leds;
+# keep system_internal_prop default_prop reads denied without audit noise.
+dontaudit devicesettings_app default_prop:file read;
+
 # Access standard system services
 allow devicesettings_app app_api_service:service_manager find;
 allow devicesettings_app audioserver_service:service_manager find;
