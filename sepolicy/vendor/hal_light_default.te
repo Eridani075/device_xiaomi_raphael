@@ -1,3 +1,8 @@
 # Access to the sysfs LED files
 allow hal_light_default sysfs_leds:dir r_dir_perms;
 allow hal_light_default sysfs_leds:file rw_file_perms;
+
+# Raphael uses panel0-backlight (OLED), not PM8150L WLED. Keep access denied so
+# the Lineage light HAL skips the unused WLED node without audit noise.
+dontaudit hal_light_default sysfs_wled_backlight:dir search;
+dontaudit hal_light_default sysfs_wled_backlight:file read;

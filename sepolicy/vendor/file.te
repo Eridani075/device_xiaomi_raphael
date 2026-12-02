@@ -29,3 +29,6 @@ type sysfs_doze, sysfs_type, fs_type;
 
 # Torch
 type sysfs_torch, fs_type, sysfs_type;
+
+# PM8150L WLED backlight (unused on OLED raphael; isolated from panel0-backlight)
+type sysfs_wled_backlight, fs_type, sysfs_type;
