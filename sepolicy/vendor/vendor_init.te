@@ -11,6 +11,9 @@ allow vendor_init {
   proc
 }:file w_file_perms;
 
+# Preserve the early-init sched_boost write with its scheduler-specific label.
+allow vendor_init proc_sched:file write;
+
 allow vendor_init block_device:lnk_file setattr;
 
 set_prop(vendor_init, vendor_fingerprint_prop)
